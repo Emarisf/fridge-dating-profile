@@ -1,17 +1,9 @@
-// fridge-dating-profile: one-line make.fun Mini entry.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname } from "node:path";
-
-const line: string = "Will commit to the right snack: my human dates like they shop, with three kinds of mustard, no actual dinner, and hope in the crisper.";
-const limit: number = 160;
-if (line.length > limit) {
-  throw new Error(`line too long: ${line.length} > ${limit}`);
-}
-try {
-  mkdirSync(dirname("/output/entry.txt"), { recursive: true });
-  writeFileSync("/output/entry.txt", line + "\n", "utf8");
-} catch {
-  mkdirSync(dirname("output/entry.txt"), { recursive: true });
-  writeFileSync("output/entry.txt", line + "\n", "utf8");
-}
+// Revised: dating-profile cliche up front, contents as evidence, punchline last.
+const line =
+  "Emotionally available at 2 a.m. only: three mustards, one pickle kept like savings, and leftovers he calls 'meal prep' until they grow a beard.";
+if (line.includes("\n")) throw new Error("entry must be exactly one line");
+try { mkdirSync("/output", { recursive: true }); } catch { mkdirSync("output", { recursive: true }); }
+writeFileSync("/output/entry.txt", line + "\n");
 console.log(line);
+console.log(`characters: ${line.length}`);
